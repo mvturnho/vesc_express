@@ -233,6 +233,18 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - Gebouwd voor `VESC Express T`: standaard 0x179c00 (geen BMS-code), KT met BMS 0x17b760 bytes. ID's, snelheid en eenheden vergeleken met de protocoldocumenten. Niet op hardware getest.
 - Nog te controleren op de fiets: accuspanning tegen de som van de cellen, en stroom tegen een meting (VSCALE/IPSCALE worden niet gelezen). SOH is niet betrouwbaar: de component gebruikt daarvoor de absolute laadtoestand.
 
+## Resultaat fase 4 (30-12-2026)
+
+- In eBikeDash, branch `feat/kt-telemetry`. `core/vesc/.../kt/KtBridge.kt` stelt alleen de vragen INFO en STATUS; er is geen KT-opdracht in de app.
+- Herkenning na `COMM_FW_VERSION`, vóór de doelkeuze, zoals contract §4. Bij KT start geen automatische CAN-scan en wint een onthouden CAN-doel niet. Een VESC op CAN kiezen kan na een handmatige scan. De KT-keuze wordt niet opgeslagen, maar elke verbinding opnieuw bepaald.
+- Bij bron KT worden 4 en 47 niet verstuurd, en ook geen heartbeat, assist-, walk-, cruise-, PAS- of motor-/appconfigvragen. 51 wordt pas gebruikt als INFO een bit vrijgeeft.
+- Accuspanning, stroom en laadniveau komen uit `COMM_BMS_GET_VALUES`; zonder BMS (CAN-ID 255) blijven ze leeg. Het teken van de stroom is omgekeerd naar de VESC-conventie (ontladen positief). SOH wordt niet gebruikt.
+- Zonder vrijgegeven snelheid gebruikt de rit GPS, ook als "BLE-VESC" als bron is ingesteld. Recorder en vermogensgrafiek gebruiken de BMS-waarden.
+- Cockpit: assistniveau zonder knoppen, "BLE · KT" en eigen meldingen; KT-fouten als ruwe hexbyte. Diagnose › BLE › Telemetrie toont alle KT-velden en lijntellers.
+- Het wirecontract is niet gewijzigd. De companion displays krijgen nog geen KT-bron; dat is fase 5.
+- Debug-APK gebouwd, niet geïnstalleerd en niet via BLE getest. Een tijdelijke controle met een nagebootste Express bevestigde herkenning, herhaalde vraag, veldgeldigheid, BMS-koppeling en dat er geen andere opdrachten worden verstuurd.
+- De bestaande tests falen op dezelfde plaatsen als vóór deze fase: 1 in `core/vesc` en 118 in de app. De app-tests falen vooral doordat de cloudsynchronisatie zonder WorkManager start; met die start tijdelijk uitgeschakeld blijven er 7 over, ook op de oude code.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
@@ -243,4 +255,5 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [x] Veria BMS via interne CAN, builds geslaagd, niet op hardware getest.
 - [ ] Chip en board bevestigen, signaalniveau meten, buffer en voeding kiezen.
 - [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
-- [ ] Fasen 4–6 en hardwaretests.
+- [x] Fase 4: Android-app, debug-APK gebouwd, niet geïnstalleerd en niet via BLE getest.
+- [ ] Fasen 5–6 en hardwaretests.
