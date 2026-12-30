@@ -36,6 +36,14 @@ config KT_BRIDGE_FRESHNESS_MS
 	range 100 10000
 	default 1000
 
+config KT_BRIDGE_WHEEL_CIRCUMFERENCE_MM
+	int "Wheel circumference in mm (0: not set)"
+	range 0 4000
+	default 0
+	help
+		Reported to the app. Speed is not calculated from it yet, as the
+		wheel period has not been confirmed on hardware.
+
 endif
 
 endmenu

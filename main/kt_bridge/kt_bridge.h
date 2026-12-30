@@ -23,6 +23,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+typedef void (*kt_reply_func)(unsigned char *data, unsigned int len);
+
 #if CONFIG_KT_BRIDGE_ENABLED
 
 #include "kt_decoder.h"
@@ -71,6 +73,13 @@ void kt_bridge_init(void);
 
 void kt_bridge_get_snapshot(kt_snapshot *snapshot);
 
+/**
+ * Handle a VESC packet, with data starting after the packet ID. Returns false
+ * if the packet is not for the bridge and must be processed as usual.
+ */
+bool kt_bridge_process_packet(uint8_t packet_id, const uint8_t *data, unsigned int len,
+		kt_reply_func reply_func);
+
 // True for resources that the rest of the firmware must leave alone.
 bool kt_bridge_owns_uart(int uart_num);
 bool kt_bridge_owns_pin(int pin);
@@ -80,6 +89,11 @@ bool kt_bridge_owns_pin(int pin);
 static inline void kt_bridge_init(void) {}
 static inline bool kt_bridge_owns_uart(int uart_num) { (void)uart_num; return false; }
 static inline bool kt_bridge_owns_pin(int pin) { (void)pin; return false; }
+static inline bool kt_bridge_process_packet(uint8_t packet_id, const uint8_t *data,
+		unsigned int len, kt_reply_func reply_func) {
+	(void)packet_id; (void)data; (void)len; (void)reply_func;
+	return false;
+}
 
 #endif
 

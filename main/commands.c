@@ -60,6 +60,7 @@
 #include "flash_helper.h"
 #include "bms.h"
 #include "imu.h"
+#include "kt_bridge.h"
 
 #include "esp_efuse.h"
 #include "esp_efuse_table.h"
@@ -236,6 +237,10 @@ void commands_process_packet(unsigned char *data, unsigned int len,
 	// Avoid calling invalid function pointer if it is null.
 	if (!reply_func && packet_id != COMM_LISP_REPL_CMD) {
 		reply_func = send_func_dummy;
+	}
+
+	if (kt_bridge_process_packet(packet_id, data, len, reply_func)) {
+		return;
 	}
 
 	switch (packet_id) {

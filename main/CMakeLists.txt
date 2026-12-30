@@ -118,6 +118,7 @@ if(CONFIG_KT_BRIDGE_ENABLED)
     list(APPEND COMPONENT_SRCS
         "../external/kt_bridge/kt_decoder.c"
         "../external/kt_bridge/kt_monitor.c"
+        "../external/kt_bridge/kt_vesc_adapter.c"
     )
 endif()
 

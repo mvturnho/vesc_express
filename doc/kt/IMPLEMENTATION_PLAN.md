@@ -215,6 +215,15 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - Decoder op de pc met de drie captures: 288, 274 en 110 geldige frames (fase 1 telde 292, 273 en 109). Lange displayframes uit de documentatie worden herkend. Lange controllerframes en de lijntiming zijn niet beproefd.
 - Niet op hardware getest. Snelheid, stroom, vermogen en motortemperatuur blijven dicht tot de capture er is; `kt_capture` in de VESC Tool-terminal kan die maken.
 
+## Resultaat fase 3 (30-12-2026)
+
+- `external/kt_bridge/kt_vesc_adapter.c` beantwoordt INFO en STATUS (prefix `EKTB`) en de opdrachten 50 en 51 volgens het contract. Eén hook in `commands_process_packet()`, vóór de switch; al het overige verkeer gaat ongewijzigd door.
+- 50 en 51 geven nu altijd een leeg masker: er is nog geen standaardveld vrijgegeven. De serializers voor snelheid, stroom en motortemperatuur komen pas bij het vrijgeven.
+- Nieuwe Kconfig-optie voor de wielomtrek, standaard 0 (niet ingesteld). Die wordt alleen in INFO gemeld.
+- Op de pc gecontroleerd met de echte `buffer.c` en `crc.c`: de drie voorbeeldvragen uit het contract, alle offsets van INFO en STATUS, foutantwoorden, echo, te korte pakketten en doorlaten van assist-appdata. De app-parsers zijn gelezen, niet uitgevoerd.
+- Gebouwd voor `VESC Express T`: standaard 0x179c00 en KT 0x17acc0 bytes. Niet op hardware of via BLE getest.
+- Het wirecontract is niet gewijzigd.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
@@ -223,4 +232,5 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [x] Fase 1: inventarisatie en wirecontract, zonder codewijziging of build.
 - [x] Fase 2: RX-only monitor en decoder, standaard- en KT-build geslaagd, niet op hardware getest.
 - [ ] Chip en board bevestigen, signaalniveau meten, buffer en voeding kiezen.
-- [ ] Fasen 3–6 en hardwaretests.
+- [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
+- [ ] Fasen 4–6 en hardwaretests.
