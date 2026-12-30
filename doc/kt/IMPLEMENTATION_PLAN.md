@@ -245,6 +245,17 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - Debug-APK gebouwd, niet geïnstalleerd en niet via BLE getest. Een tijdelijke controle met een nagebootste Express bevestigde herkenning, herhaalde vraag, veldgeldigheid, BMS-koppeling en dat er geen andere opdrachten worden verstuurd.
 - De bestaande tests falen op dezelfde plaatsen als vóór deze fase: 1 in `core/vesc` en 118 in de app. De app-tests falen vooral doordat de cloudsynchronisatie zonder WorkManager start; met die start tijdelijk uitgeschakeld blijven er 7 over, ook op de oude code.
 
+## Resultaat fase 5 (30-12-2026)
+
+- Vooraf bevestigd: de KT-build met BMS is op de Express geflasht (ESP32-C3, `VESC Express T`) en via USB gecontroleerd; de gebruiker bevestigde de herkenning in de app via BLE. KT-draden en BMS waren niet aangesloten.
+- INFO byte 27 en de bronbyte achter de lange en de grafiek-DASH, zoals contract §5. Oude app en oud display houden de bestaande vormen.
+- App: bij Kunteng geen bedienings-, storings- of wachtvlag; STEP, LONG en HOLD worden niet uitgevoerd. Assistniveau en lijnstatus komen uit STATUS en vervallen na 3 s.
+- Display: "KT ASSIST" met niveau of WALK, "Geen Kunteng-data" zonder verse lijn, en geen aanraakzones voor de motor. Ook het assistvenster op andere schermen is alleen-lezen.
+- Walk gaat als modus WALK alleen naar een display met byte 27; een ouder display zou er "loslaten = stoppen" bij zetten.
+- `docs/ble-display-protocol.md` in eBikeDash is bijgewerkt. Het wirecontract is niet gewijzigd.
+- Gebouwd: app en de drie Waveshare-borden (C6 1.47, S3 AMOLED 2.06, S3 LCD 2.8). LilyGO T-Watch 2020 linkt niet: 848 bytes te weinig DRAM, exact gelijk aan de code van vóór fase 4. Niets op een display geflasht of getest.
+- Bestaande tests: dezelfde fouten als vóór fase 4, geen nieuwe.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
@@ -253,7 +264,9 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [x] Fase 1: inventarisatie en wirecontract, zonder codewijziging of build.
 - [x] Fase 2: RX-only monitor en decoder, standaard- en KT-build geslaagd, niet op hardware getest.
 - [x] Veria BMS via interne CAN, builds geslaagd, niet op hardware getest.
-- [ ] Chip en board bevestigen, signaalniveau meten, buffer en voeding kiezen.
+- [x] Chip en firmwareboard bevestigd: ESP32-C3, `VESC Express T`.
+- [ ] Signaalniveau meten, buffer en voeding kiezen.
 - [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
-- [x] Fase 4: Android-app, debug-APK gebouwd, niet geïnstalleerd en niet via BLE getest.
-- [ ] Fasen 5–6 en hardwaretests.
+- [x] Fase 4: Android-app, herkenning via BLE bevestigd door de gebruiker.
+- [x] Fase 5: companionfirmware en displayprotocol, drie van vier borden gebouwd, niet op een display getest.
+- [ ] Fase 6 en hardwaretests.
