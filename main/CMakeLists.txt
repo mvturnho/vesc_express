@@ -122,6 +122,16 @@ if(CONFIG_KT_BRIDGE_ENABLED)
     )
 endif()
 
+if(CONFIG_VERIA_BMS_ENABLED)
+    if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/../external/veria_bms/veria_bms.c")
+        message(FATAL_ERROR "external/veria_bms is missing. Run: git submodule update --init")
+    endif()
+    list(APPEND COMPONENT_SRCS
+        "../external/veria_bms/veria_bms.c"
+        "veria_bms/veria_bms_can.c"
+    )
+endif()
+
 set(COMPONENT_ADD_INCLUDEDIRS
 "."
 "config"
@@ -160,6 +170,7 @@ set(COMPONENT_ADD_INCLUDEDIRS
 "touch"
 "navigation"
 "kt_bridge"
+"veria_bms"
 "drivers"
 "drivers/bme280"
 "drivers/imu"
@@ -172,6 +183,10 @@ idf_component_register(SRCS ${COMPONENT_SRCS}
 
 if(CONFIG_KT_BRIDGE_ENABLED)
     target_include_directories(${COMPONENT_LIB} PRIVATE "../external/kt_bridge")
+endif()
+
+if(CONFIG_VERIA_BMS_ENABLED)
+    target_include_directories(${COMPONENT_LIB} PRIVATE "../external/veria_bms")
 endif()
 
 if(CONFIG_BT_NIMBLE_ENABLED)

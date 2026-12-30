@@ -1,0 +1,17 @@
+menu "Veria BMS bridge"
+
+config VERIA_BMS_ENABLED
+	bool "Read a Veria BMS on the internal CAN bus"
+	default n
+	help
+		Polls a Veria BMS over the CAN bus of the Express and provides the
+		values as a normal VESC BMS. The bus must run at 500 kbit/s.
+		Requires the submodule external/veria_bms.
+
+config VERIA_BMS_NODE_ID
+	int "CAN ID under which the BMS is reported"
+	depends on VERIA_BMS_ENABLED
+	range 0 253
+	default 10
+
+endmenu

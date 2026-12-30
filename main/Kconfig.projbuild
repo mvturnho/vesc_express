@@ -8,3 +8,4 @@ config ESP_WIFI_REMOTE_ENABLED
     default n if "$(HW_NO_WIFI)" = "1"
 
 rsource "kt_bridge/Kconfig"
+rsource "veria_bms/Kconfig"

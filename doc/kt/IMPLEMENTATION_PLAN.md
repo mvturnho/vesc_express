@@ -224,6 +224,15 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - Gebouwd voor `VESC Express T`: standaard 0x179c00 en KT 0x17acc0 bytes. Niet op hardware of via BLE getest.
 - Het wirecontract is niet gewijzigd.
 
+## Uitbreiding: Veria BMS (30-12-2026)
+
+- Op verzoek van de gebruiker, via de interne CAN-bus van de Express en dus zonder MCP2515. Kconfig `VERIA_BMS_ENABLED`, standaard uit en onafhankelijk van KT.
+- De component `mvturnho/vesc_veria_bms` staat ongewijzigd als submodule in `external/veria_bms` (`883a917`). `main/veria_bms/veria_bms_can.c` koppelt hem aan `comm_can`. Upstream-wijzigingen: één aanroep in `main.c`, plus `CMakeLists.txt` en `Kconfig.projbuild`.
+- De waarden gaan als gewone VESC-BMS naar `COMM_BMS_GET_VALUES` (CAN-ID 10). Dit is een aparte bron naast KT; het KT-wirecontract is niet gewijzigd. Fase 4 kan hier echte accuspanning, stroom en laadniveau uit halen.
+- Na 10 s zonder antwoord van de BMS worden de waarden gewist. Laad-, balanceer- en resetopdrachten worden niet doorgestuurd.
+- Gebouwd voor `VESC Express T`: standaard 0x179c00 (geen BMS-code), KT met BMS 0x17b760 bytes. ID's, snelheid en eenheden vergeleken met de protocoldocumenten. Niet op hardware getest.
+- Nog te controleren op de fiets: accuspanning tegen de som van de cellen, en stroom tegen een meting (VSCALE/IPSCALE worden niet gelezen). SOH is niet betrouwbaar: de component gebruikt daarvoor de absolute laadtoestand.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
@@ -231,6 +240,7 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [x] Verse fork-checkout en featurebranch in ~/git/vescexpress-kt (bootstrap-script lokaal uitvoeren indien nog niet gedaan).
 - [x] Fase 1: inventarisatie en wirecontract, zonder codewijziging of build.
 - [x] Fase 2: RX-only monitor en decoder, standaard- en KT-build geslaagd, niet op hardware getest.
+- [x] Veria BMS via interne CAN, builds geslaagd, niet op hardware getest.
 - [ ] Chip en board bevestigen, signaalniveau meten, buffer en voeding kiezen.
 - [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
 - [ ] Fasen 4–6 en hardwaretests.

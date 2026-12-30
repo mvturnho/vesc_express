@@ -57,6 +57,7 @@
 #include "bms.h"
 #include "ble/custom_ble.h"
 #include "kt_bridge.h"
+#include "veria_bms_can.h"
 
 #include <string.h>
 #include <stddef.h>
@@ -154,6 +155,7 @@ void app_main(void) {
 #ifdef CAN_TX_GPIO_NUM
 	comm_can_start(CAN_TX_GPIO_NUM, CAN_RX_GPIO_NUM);
 #endif
+	veria_bms_can_init();
 	#if SOC_USB_SERIAL_JTAG_SUPPORTED
 	comm_usb_init();
 	#endif

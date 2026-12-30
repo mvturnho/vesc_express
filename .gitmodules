@@ -1,3 +1,6 @@
 [submodule "external/kt_bridge"]
 	path = external/kt_bridge
 	url = https://github.com/mvturnho/vesc_kt_bridge.git
+[submodule "external/veria_bms"]
+	path = external/veria_bms
+	url = https://github.com/mvturnho/vesc_veria_bms.git
