@@ -73,6 +73,7 @@ Noteer ook de wielomtrek in mm, de wielmaat in het display en de waarde van C11.
 | F3 | Belast de motor met een stroomtang om de accudraad | Stroom klopt; ontladen is positief vermogen |
 | F4 | Laad de accu | Stroom en vermogen zijn negatief |
 | F5 | Haal de BMS los | Binnen ongeveer 15 s "—" |
+| F6 | Zet de widget Accucellen (BMS) in de Cockpit en op een eigen pagina van het display | Cockpit: spanning per cel, vergelijk er een met een meting. Display: laadbalk en een staaf per cel, laagste amber |
 
 De SOH-waarde is niet betrouwbaar en hoort niet bij deze test.
 

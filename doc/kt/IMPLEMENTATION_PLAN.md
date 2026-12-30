@@ -273,6 +273,7 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [x] Fase 1: inventarisatie en wirecontract, zonder codewijziging of build.
 - [x] Fase 2: RX-only monitor en decoder, standaard- en KT-build geslaagd, niet op hardware getest.
 - [x] Veria BMS via interne CAN, builds geslaagd, niet op hardware getest.
+- [x] BMS-widget in de app (celspanningen) en op de displays (laadbalk en staaf per cel), eBikeDash `171dde7`; de Express-firmware is niet gewijzigd. Drie displays gebouwd, niet op hardware getest; LilyGO T-Watch past niet in het RAM.
 - [x] Chip en firmwareboard bevestigd: ESP32-C3, `VESC Express T`.
 - [ ] Signaalniveau meten, buffer en voeding kiezen.
 - [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
