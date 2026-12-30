@@ -256,6 +256,15 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - Gebouwd: app en de drie Waveshare-borden (C6 1.47, S3 AMOLED 2.06, S3 LCD 2.8). LilyGO T-Watch 2020 linkt niet: 848 bytes te weinig DRAM, exact gelijk aan de code van vóór fase 4. Niets op een display geflasht of getest.
 - Bestaande tests: dezelfde fouten als vóór fase 4, geen nieuwe.
 
+## Resultaat fase 6, deel zonder KT-draden (30-12-2026)
+
+- De gebruiker meldt dat app, Express en het Waveshare C6 1.47-display samenwerken zonder KT-draden. Er is geen testverslag per punt.
+- `ACCEPTANCE_TEST.md` bevat de testlijst voor aansluiten, KT-gegevens, capture, BMS, rit, VESC via CAN en terugzetten.
+- Upstream nagelopen: geen nieuwe commits en een schone merge. Acht bestaande upstreambestanden in `main/` zijn gewijzigd, steeds met een korte aanroep of buildregels; samen met `.gitmodules` 65 regels toegevoegd en 1 vervangen.
+- Beide builds slagen opnieuw: standaard 0x179c00 zonder KT en BMS, KT met BMS 0x17b760 bytes.
+- Het wirecontract is byte voor byte gelijk in beide repo's.
+- Nog niet getest: alles met KT-draden, de BMS op de fiets, VESC via CAN met deze app en een display met oude firmware.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
@@ -268,5 +277,6 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 - [ ] Signaalniveau meten, buffer en voeding kiezen.
 - [x] Fase 3: VESC BLE-adapter, beide builds geslaagd, niet via BLE getest.
 - [x] Fase 4: Android-app, herkenning via BLE bevestigd door de gebruiker.
-- [x] Fase 5: companionfirmware en displayprotocol, drie van vier borden gebouwd, niet op een display getest.
-- [ ] Fase 6 en hardwaretests.
+- [x] Fase 5: companionfirmware en displayprotocol, drie van vier borden gebouwd, werking op het C6-display gemeld door de gebruiker.
+- [x] Fase 6, deel zonder KT-draden: testlijst, upstreamcontrole en builds.
+- [ ] Fase 6, delen B tot en met H van `ACCEPTANCE_TEST.md`.
