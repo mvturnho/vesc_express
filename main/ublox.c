@@ -19,6 +19,7 @@
 #include "commands.h"
 #include "terminal.h"
 #include "nmea.h"
+#include "kt_bridge.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -143,6 +144,10 @@ static void rx_task(void *arg) {
 
 bool ublox_init(bool print, uint16_t rate_ms, int num_uart, int pin_rx, int pin_tx) {
 	m_init_ok = false;
+
+	if (kt_bridge_owns_uart(num_uart)) {
+		return false;
+	}
 
 	if (!sem_init_done) {
 		wait_sem = xSemaphoreCreateBinary();

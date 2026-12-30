@@ -21,6 +21,7 @@
 #include "commands.h"
 #include "comm_uart.h"
 #include "packet.h"
+#include "kt_bridge.h"
 #include "driver/uart.h"
 #include <string.h>
 
@@ -86,6 +87,10 @@ static void send_packet_raw_u1(unsigned char *buffer, unsigned int len) {
 }
 
 bool comm_uart_init(int pin_tx, int pin_rx, int uart_num, int baudrate) {
+	if (kt_bridge_owns_uart(uart_num)) {
+		return false;
+	}
+
 	if (uart_num >= 0 && uart_num >= UART_NUM_MAX) {
 		return false;
 	}

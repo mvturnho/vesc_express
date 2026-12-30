@@ -56,6 +56,7 @@
 #include "lispif.h"
 #include "bms.h"
 #include "ble/custom_ble.h"
+#include "kt_bridge.h"
 
 #include <string.h>
 #include <stddef.h>
@@ -73,6 +74,7 @@ static void terminal_nmea(int argc, const char **argv);
 static void terminal_ublox_reinit(int argc, const char **argv);
 
 void app_main(void) {
+	kt_bridge_init();
 	flash_helper_init();
 
 	struct timeval tv;

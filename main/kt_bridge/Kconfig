@@ -1,0 +1,41 @@
+menu "Kunteng (KT) bridge"
+
+config KT_BRIDGE_ENABLED
+	bool "Listen passively to a Kunteng controller and display"
+	default n
+	help
+		Receive-only telemetry source. Takes two hardware UARTs and two
+		pins, which are locked as inputs. GNSS and UART-comm on the same
+		UART are disabled. Requires the submodule external/kt_bridge, see
+		its README.md for the wiring.
+
+if KT_BRIDGE_ENABLED
+
+config KT_BRIDGE_CONTROLLER_UART
+	int "UART for controller data"
+	range 0 2
+	default 0
+
+config KT_BRIDGE_CONTROLLER_RX_GPIO
+	int "RX GPIO for controller data"
+	range 0 54
+	default 20
+
+config KT_BRIDGE_DISPLAY_UART
+	int "UART for display data"
+	range 0 2
+	default 1
+
+config KT_BRIDGE_DISPLAY_RX_GPIO
+	int "RX GPIO for display data"
+	range 0 54
+	default 21
+
+config KT_BRIDGE_FRESHNESS_MS
+	int "Age after which received values become unknown (ms)"
+	range 100 10000
+	default 1000
+
+endif
+
+endmenu

@@ -7,3 +7,4 @@ config ESP_WIFI_REMOTE_ENABLED
     bool
     default n if "$(HW_NO_WIFI)" = "1"
 
+rsource "kt_bridge/Kconfig"

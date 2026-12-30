@@ -111,6 +111,16 @@ if(CONFIG_BT_NIMBLE_ENABLED)
     )
 endif()
 
+if(CONFIG_KT_BRIDGE_ENABLED)
+    if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/../external/kt_bridge/kt_monitor.c")
+        message(FATAL_ERROR "external/kt_bridge is missing. Run: git submodule update --init")
+    endif()
+    list(APPEND COMPONENT_SRCS
+        "../external/kt_bridge/kt_decoder.c"
+        "../external/kt_bridge/kt_monitor.c"
+    )
+endif()
+
 set(COMPONENT_ADD_INCLUDEDIRS
 "."
 "config"
@@ -148,6 +158,7 @@ set(COMPONENT_ADD_INCLUDEDIRS
 "rgbled"
 "touch"
 "navigation"
+"kt_bridge"
 "drivers"
 "drivers/bme280"
 "drivers/imu"
@@ -157,6 +168,10 @@ set(COMPONENT_ADD_INCLUDEDIRS
 idf_component_register(SRCS ${COMPONENT_SRCS}
     INCLUDE_DIRS ${COMPONENT_ADD_INCLUDEDIRS}
 )
+
+if(CONFIG_KT_BRIDGE_ENABLED)
+    target_include_directories(${COMPONENT_LIB} PRIVATE "../external/kt_bridge")
+endif()
 
 if(CONFIG_BT_NIMBLE_ENABLED)
     idf_component_get_property(bt_dir bt COMPONENT_DIR)

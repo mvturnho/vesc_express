@@ -190,7 +190,7 @@ Het gezamenlijke contract staat in [WIRE_CONTRACT.md](WIRE_CONTRACT.md), met een
 | ESP32-C6 | 2 + 1 LP | past; de LP-UART heeft vaste pinnen |
 | ESP32-S3, ESP32 | 3 | past naast GNSS/UART-comm |
 
-Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART RX 20 en TX 21. De firmware start daar altijd `ublox_init()`, en die stuurt op GPIO21. Ook de ROM-bootloader kan bij een reset op GPIO21 (U0TXD) zenden. **GPIO21 mag daarom op een C3 nooit aan een KT-lijn hangen**, ook niet als de firmware hem als RX instelt. GPIO2, 8 en 9 zijn strapping-pinnen en 18/19 zijn USB. Op dit board is GPIO20 zo de enige bruikbare UART-pin op de connector; de tweede lijn vraagt een andere vrije pin.
+Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART RX 20 en TX 21. De firmware start daar altijd `ublox_init()`, en die stuurt op GPIO21. Ook de ROM-bootloader kan bij een reset op GPIO21 (U0TXD) zenden. **GPIO21 mag daarom op een C3 niet rechtstreeks aan een KT-lijn hangen** (herzien in fase 2, zie hieronder). GPIO2, 8 en 9 zijn strapping-pinnen en 18/19 zijn USB. 
 
 ### Correcties op de aannames hierboven
 - De echte captures bevatten frames van 7 bytes in beide richtingen, niet 12 en 13. Het korte controllerframe heeft geen rem, PAS, stroom, vermogen of motortemperatuur.
@@ -203,11 +203,24 @@ Standaardboard is `VESC Express T` (C3): CAN 0/1, leds 2/3, SD 4–7, GNSS/UART 
 3. C11 op de TF04 en een capture van deze fiets: stilstand, wiel draaiend op bekende snelheid, remmen, assist 0–5. Blokkeert het vrijgeven van snelheid en stroom.
 4. Werkelijke wielomtrek in mm.
 
+## Resultaat fase 2 (30-12-2026)
+
+- `upstream/main` (`c3b6096`) is lokaal gemerged in `feat/kt-telemetry`, zonder conflicten.
+- Module in de privé-repo `mvturnho/vesc_kt_bridge`, submodule `external/kt_bridge`; Kconfig `KT_BRIDGE_ENABLED`, standaard uit. Bedrading, build en diagnose: zie de README daar. `kt_bridge.h` en de Kconfig staan in `main/kt_bridge/`, zodat de standaardbuild zonder submodule werkt. De bronnen worden als deel van `main` gecompileerd, omdat terminal en printfuncties daar zitten.
+- Pinnen volgens de gebruiker, voor een Makerbase-board: controllerdata op GPIO20 (UART0 RX), displaydata op GPIO21 (UART1 RX). Aangenomen dat het een ESP32-C3 met de pinindeling van `VESC Express T` is; chip en board zijn nog niet bevestigd.
+- GPIO21 is een uitgang totdat de bridge start, in downloadmodus en met firmware zonder KT. Advies is daarom een eenrichtingsbuffer per lijn; de gebruiker heeft die keuze nog niet bevestigd. De ROM- en bootloaderuitvoer staan in `sdkconfig.defaults.esp32c3` al uit (ROM via een eFuse die bij de eerste start wordt gebrand).
+- RX-only: geen TX-pin of schrijfactie, beide pinnen worden als eerste stap in `app_main()` met `gpio_hold_en()` als ingang vergrendeld.
+- Upstream-hooks: `main.c` (init), `ublox.c`, `comm_uart.c`, `lispif_vesc_extensions.c` (KT-UART weigeren), `utils.c` (KT-pinnen ongeldig voor LispBM), `CMakeLists.txt` en `Kconfig.projbuild`.
+- Gebouwd met ESP-IDF 6.1.1 voor `VESC Express T`: standaard 0x179c00 en KT 0x17ab00 bytes, in een partitie van 0x190000. De standaardbuild bevat geen KT-code. Andere boards zijn niet gebouwd.
+- Decoder op de pc met de drie captures: 288, 274 en 110 geldige frames (fase 1 telde 292, 273 en 109). Lange displayframes uit de documentatie worden herkend. Lange controllerframes en de lijntiming zijn niet beproefd.
+- Niet op hardware getest. Snelheid, stroom, vermogen en motortemperatuur blijven dicht tot de capture er is; `kt_capture` in de VESC Tool-terminal kan die maken.
+
 ## Status van opzet
 
 - [x] Bestaande lokale repositories en relevante broncode geïnventariseerd.
 - [x] Architectuur, protocolstrategie, risico's en gefaseerde implementatie beschreven.
 - [x] Verse fork-checkout en featurebranch in ~/git/vescexpress-kt (bootstrap-script lokaal uitvoeren indien nog niet gedaan).
 - [x] Fase 1: inventarisatie en wirecontract, zonder codewijziging of build.
-- [ ] Definitieve fysieke Express-variant, aansluitschema en UART-resourcecheck.
-- [ ] Fasen 2–6, builds en hardwaretests. Er is geen applicatie- of firmwarecode geschreven in deze opzet.
+- [x] Fase 2: RX-only monitor en decoder, standaard- en KT-build geslaagd, niet op hardware getest.
+- [ ] Chip en board bevestigen, signaalniveau meten, buffer en voeding kiezen.
+- [ ] Fasen 3–6 en hardwaretests.

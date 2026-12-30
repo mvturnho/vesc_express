@@ -59,6 +59,7 @@
 #include "bms.h"
 #include "nmea.h"
 #include "ublox.h"
+#include "kt_bridge.h"
 #include "log_comm.h"
 #include "comm_wifi.h"
 #include "enc_as504x.h"
@@ -5451,6 +5452,10 @@ static lbm_value ext_uart_start(lbm_value *args, lbm_uint argn) {
 	if (uart_num >= UART_NUM_MAX) {
 		lbm_set_error_reason("Invalid UART port");
 		return ENC_SYM_EERROR;
+	}
+
+	if (kt_bridge_owns_uart(uart_num)) {
+		return ENC_SYM_NIL;
 	}
 
 	m_uart_started[uart_num] = false;
